@@ -1,0 +1,9 @@
+export lesson entry=0 budget=10 may_pause
+0 push 2
+1 call 6 argc=1
+2 emit cue-A
+3 return
+6 dec
+7 jump_if_pos 6
+8 return
+handler [1,2) -> 3

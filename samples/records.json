@@ -1,0 +1,114 @@
+{
+  "costs": {
+    "push": 1,
+    "call": 2,
+    "dec": 1,
+    "jump_if_pos": 1,
+    "emit": 4,
+    "return": 1
+  },
+  "entries": [
+    {
+      "name": "lesson",
+      "pc": 0,
+      "allow_pause": true
+    },
+    {
+      "name": "short",
+      "pc": 3,
+      "allow_pause": false
+    }
+  ],
+  "variants": [
+    "malformed_stack_join",
+    "recursive_handler"
+  ],
+  "runtime": [
+    [
+      "pause",
+      "lesson",
+      2,
+      4
+    ],
+    [
+      "outbox",
+      "cue-A",
+      "pending"
+    ],
+    [
+      "resume",
+      7
+    ],
+    [
+      "confirmed",
+      "cue-A"
+    ]
+  ],
+  "resets": [
+    {
+      "requested": "another-image",
+      "saved": "base-image"
+    }
+  ],
+  "program_changes": [
+    {
+      "id": "branch-shape",
+      "patch": [
+        [
+          7,
+          "jump_if_pos",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "handler-cycle",
+      "patch": [
+        [
+          3,
+          "call",
+          6
+        ],
+        [
+          8,
+          "jump",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "side-lesson",
+      "entries": [
+        {
+          "name": "side",
+          "pc": 20
+        }
+      ],
+      "instructions": [
+        [
+          20,
+          "push",
+          1
+        ],
+        [
+          21,
+          "return"
+        ]
+      ]
+    }
+  ],
+  "host_steps": [
+    {
+      "lesson": "lesson",
+      "pc": 2,
+      "phase": "emit_pending",
+      "receipt": "cue-A",
+      "charge": 4
+    },
+    {
+      "lesson": "side",
+      "phase": "independent",
+      "remaining": 6
+    }
+  ]
+}
